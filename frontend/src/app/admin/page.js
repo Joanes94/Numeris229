@@ -221,15 +221,15 @@ function ContenuPageAdmin() {
           <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-950/50 text-red-600 flex items-center justify-center mx-auto mb-4">
             <Shield className="w-6 h-6" />
           </div>
-          <h1 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Accès restreint</h1>
+          <h1 className="text-[22px] font-bold text-slate-900 dark:text-white mb-2">Accès restreint</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
             Cette zone est réservée exclusivement aux administrateurs de la plateforme Numeris229.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-[22px] font-semibold"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
             <span>Retour à l'accueil</span>
           </Link>
         </div>
@@ -241,19 +241,19 @@ function ContenuPageAdmin() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       {/* Barre supérieure d'administration */}
       <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Logo size="sm" />
-            <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[11px] font-bold tracking-wide uppercase bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[18px] font-bold tracking-wide uppercase bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
               Espace Administrateur
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-3 text-[18px]">
             <span className="text-slate-500 hidden md:inline">Connecté en tant que : <strong>{utilisateur?.nom_prenoms}</strong></span>
             <Link
               href="/consultation"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-semibold transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[22px] font-semibold transition-colors shadow-xs"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Espace Consultation</span>
@@ -354,7 +354,7 @@ function ContenuPageAdmin() {
         {ongletActif === "vue_ensemble" && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
                 Tableau de bord de supervision RAG & Système
               </h2>
               <p className="text-xs text-slate-500">
@@ -372,7 +372,7 @@ function ContenuPageAdmin() {
                 <div className="text-2xl font-bold text-slate-900 dark:text-white">
                   {stats?.utilisateurs?.total || 0}
                 </div>
-                <div className="text-[11px] text-emerald-600 font-medium mt-1">
+                <div className="text-[18px] text-emerald-600 font-medium mt-1">
                   {stats?.utilisateurs?.actifs || 0} comptes actifs
                 </div>
               </div>
@@ -385,7 +385,7 @@ function ContenuPageAdmin() {
                 <div className="text-2xl font-bold text-slate-900 dark:text-white">
                   {stats?.activite?.conversations || 0}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-1">
+                <div className="text-[18px] text-slate-500 mt-1">
                   {stats?.activite?.messages || 0} requêtes traitées
                 </div>
               </div>
@@ -398,7 +398,7 @@ function ContenuPageAdmin() {
                 <div className="text-2xl font-bold text-slate-900 dark:text-white">
                   {stats?.performance_rag?.taux_succes || 100}%
                 </div>
-                <div className="text-[11px] text-slate-500 mt-1">
+                <div className="text-[18px] text-slate-500 mt-1">
                   Latence moy. : {stats?.performance_rag?.temps_moyen_ms || 0} ms
                 </div>
               </div>
@@ -411,7 +411,7 @@ function ContenuPageAdmin() {
                 <div className="text-2xl font-bold text-amber-600">
                   {stats?.activite?.signalements_ouverts || 0}
                 </div>
-                <div className="text-[11px] text-slate-500 mt-1">
+                <div className="text-[18px] text-slate-500 mt-1">
                   sur {stats?.activite?.signalements_total || 0} total
                 </div>
               </div>
@@ -420,8 +420,8 @@ function ContenuPageAdmin() {
             {/* Articles les plus demandés & Architecture */}
             <div className="grid md:grid-cols-2 gap-6">
               <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h3 className="text-sm font-bold mb-3 flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-emerald-800" />
+                <h3 className="text-[22px] font-bold mb-3 flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-emerald-800" />
                   Articles les plus sollicités par les citoyens
                 </h3>
                 {stats?.performance_rag?.top_articles?.length > 0 ? (
@@ -429,7 +429,7 @@ function ContenuPageAdmin() {
                     {stats.performance_rag.top_articles.map((item, idx) => (
                       <div key={idx} className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
                         <span className="font-semibold text-slate-800 dark:text-slate-200">{item.article}</span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold text-[10px]">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 font-bold text-[18px]">
                           {item.frequence} consultations
                         </span>
                       </div>
@@ -443,7 +443,7 @@ function ContenuPageAdmin() {
               </div>
 
               <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h3 className="text-sm font-bold mb-3 flex items-center gap-2">
+                <h3 className="text-[22px] font-bold mb-3 flex items-center gap-2">
                   <Database className="w-4 h-4 text-emerald-800" />
                   État de l'infrastructure
                 </h3>
@@ -482,7 +482,7 @@ function ContenuPageAdmin() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
                   Gestion des comptes utilisateurs
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -515,7 +515,7 @@ function ContenuPageAdmin() {
             <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-semibold uppercase tracking-wider text-[10px]">
+                  <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-semibold uppercase tracking-wider text-[18px]">
                     <tr>
                       <th className="px-4 py-3">ID</th>
                       <th className="px-4 py-3">Nom & Prénoms</th>
@@ -535,7 +535,7 @@ function ContenuPageAdmin() {
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-slate-400">
                           <div>{u.email}</div>
-                          <div className="text-[10px] text-slate-400">{u.telephone}</div>
+                          <div className="text-[18px] text-slate-400">{u.telephone}</div>
                         </td>
                         <td className="px-4 py-3 text-slate-600 dark:text-slate-400">
                           {u.profession} ({u.age} ans)
@@ -545,7 +545,7 @@ function ContenuPageAdmin() {
                             value={u.role || "citoyen"}
                             onChange={(e) => changerRoleUser(u.id, e.target.value)}
                             disabled={chargementAction || u.id === utilisateur?.id}
-                            className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200"
+                            className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded px-2 py-1 text-[18px] font-semibold text-slate-700 dark:text-slate-200"
                           >
                             <option value="citoyen">Citoyen</option>
                             <option value="juriste">Juriste</option>
@@ -554,7 +554,7 @@ function ContenuPageAdmin() {
                         </td>
                         <td className="px-4 py-3">
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[18px] font-bold ${
                               u.est_actif
                                 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400"
                                 : "bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-400"
@@ -569,7 +569,7 @@ function ContenuPageAdmin() {
                               <>
                                 <button
                                   onClick={() => changerStatutUser(u.id, !u.est_actif)}
-                                  className={`px-2 py-1 rounded text-[11px] font-medium border transition-colors ${
+                                  className={`px-2 py-1 rounded text-[18px] font-medium border transition-colors ${
                                     u.est_actif
                                       ? "border-amber-300 hover:bg-amber-50 text-amber-700 dark:border-amber-800 dark:text-amber-400"
                                       : "border-emerald-300 hover:bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:text-emerald-400"
@@ -605,7 +605,7 @@ function ContenuPageAdmin() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
                   Signalements & Retours de qualité juridique
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -652,16 +652,16 @@ function ContenuPageAdmin() {
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-slate-400 text-xs">#{s.id}</span>
-                        <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400">
+                        <span className="font-mono text-slate-400 text-[18px]">#{s.id}</span>
+                        <span className="px-2 py-0.5 rounded text-[18px] font-bold uppercase bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-400">
                           {s.motif}
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[18px] text-slate-400">
                           {new Date(s.cree_le).toLocaleString()}
                         </span>
                       </div>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-[18px] font-bold px-2 py-0.5 rounded-full ${
                           s.statut === "en_attente"
                             ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                             : s.statut === "resolu"
@@ -724,7 +724,7 @@ function ContenuPageAdmin() {
         {ongletActif === "corpus" && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
                 Base de Connaissances & Réindexation Vectorielle
               </h2>
               <p className="text-xs text-slate-500">
@@ -735,7 +735,7 @@ function ContenuPageAdmin() {
             <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-[22px] font-bold text-slate-900 dark:text-white">
                     Corpus Officiel du Code du Numérique
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -746,7 +746,7 @@ function ContenuPageAdmin() {
                 <button
                   onClick={lancerReindexation}
                   disabled={reindexEnCours}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 disabled:opacity-50 text-white text-[22px] font-bold transition-all shadow-sm"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${reindexEnCours ? "animate-spin" : ""}`} />
                   <span>{reindexEnCours ? "Réindexation en cours..." : "Relancer la réindexation"}</span>

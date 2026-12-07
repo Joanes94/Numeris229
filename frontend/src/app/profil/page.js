@@ -207,8 +207,8 @@ export default function PageProfil() {
                     {utilisateur?.nom_prenoms}
                   </h1>
                   {utilisateur?.role === "admin" && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
-                      <Shield className="w-3 h-3 text-amber-600" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[18px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                      <Shield className="w-4 h-4 text-amber-600" />
                       ADMINISTRATEUR
                     </span>
                   )}
@@ -250,7 +250,7 @@ export default function PageProfil() {
                   <Shield className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-[22px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     Privilèges Administrateur Système
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -260,7 +260,7 @@ export default function PageProfil() {
               </div>
               <Link
                 href="/admin"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-sm"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[22px] font-bold transition-all shadow-sm"
               >
                 <span>Accéder au Dashboard</span>
               </Link>
@@ -313,7 +313,7 @@ export default function PageProfil() {
         {/* Formulaire de modification */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
           <div className="mb-6">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
               Informations personnelles
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -439,7 +439,7 @@ export default function PageProfil() {
               <button
                 type="submit"
                 disabled={chargementEnregistrement}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 disabled:opacity-50 text-white font-medium text-sm transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 disabled:opacity-50 text-white font-medium text-[22px] transition-colors shadow-sm"
               >
                 {chargementEnregistrement ? (
                   <>
@@ -461,8 +461,8 @@ export default function PageProfil() {
         <div className="bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/60 rounded-2xl p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-base font-bold text-rose-900 dark:text-rose-300 flex items-center gap-2">
-                <Trash2 className="w-4 h-4" />
+              <h3 className="text-[22px] font-bold text-rose-900 dark:text-rose-300 flex items-center gap-2">
+                <Trash2 className="w-5 h-5" />
                 <span>Zone de suppression définitive</span>
               </h3>
               <p className="text-xs text-rose-700 dark:text-rose-400 mt-1 max-w-xl">
@@ -472,7 +472,7 @@ export default function PageProfil() {
 
             <button
               onClick={() => setModalSuppression(true)}
-              className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors shrink-0"
+              className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[22px] font-semibold transition-colors shrink-0"
             >
               Supprimer mon compte
             </button>
@@ -489,7 +489,7 @@ export default function PageProfil() {
               <AlertCircle className="w-6 h-6" />
             </div>
 
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-[22px] font-bold text-slate-900 dark:text-white">
               Confirmer la suppression de votre compte ?
             </h3>
 
@@ -501,14 +501,14 @@ export default function PageProfil() {
               <button
                 onClick={() => setModalSuppression(false)}
                 disabled={chargementSuppression}
-                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-[22px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 Annuler
               </button>
               <button
                 onClick={handleSupprimerCompte}
                 disabled={chargementSuppression}
-                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-2 transition-colors disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[22px] font-semibold flex items-center gap-2 transition-colors disabled:opacity-50"
               >
                 {chargementSuppression ? (
                   <>

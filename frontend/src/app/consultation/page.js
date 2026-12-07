@@ -28,6 +28,8 @@ import {
   ArrowRight,
   Shield,
   Globe,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import Logo from "../../components/Logo";
 import ThemeToggle from "../../components/ThemeToggle";
@@ -78,6 +80,32 @@ function ContenuConsultation() {
   // Sources dépliées & Copie
   const [sourcesDepliees, setSourcesDepliees] = useState({});
   const [copieIndex, setCopieIndex] = useState(null);
+
+  // Lecture vocale automatique des nouvelles réponses
+  const [lectureAuto, setLectureAuto] = useState(true);
+  const [autoLireMsgId, setAutoLireMsgId] = useState(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const pref = window.localStorage.getItem("numeris229_tts_auto");
+      if (pref === "false") {
+        setLectureAuto(false);
+      }
+    }
+  }, []);
+
+  const basculerLectureAuto = () => {
+    setLectureAuto((prev) => {
+      const suivant = !prev;
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem("numeris229_tts_auto", String(suivant));
+        if (!suivant && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+      return suivant;
+    });
+  };
 
   // Traductions bilingues des réponses (FR <-> EN)
   const [traductions, setTraductions] = useState({});
@@ -208,6 +236,7 @@ function ContenuConsultation() {
   // Charger une conversation spécifique
   const chargerConversation = async (idConv) => {
     setErreur("");
+    setAutoLireMsgId(null);
     setChargementConversation(true);
     setConversationActiveId(idConv);
 
@@ -229,6 +258,7 @@ function ContenuConsultation() {
   const handleNouvelleConversation = async (rechargerListe = true) => {
     try {
       setErreur("");
+      setAutoLireMsgId(null);
       const nouvelle = await creerConversation();
       const nouvelleConvObjet = {
         id: nouvelle.id,
@@ -267,10 +297,25 @@ function ContenuConsultation() {
     if (!convId) return;
 
     setErreur("");
+    setAutoLireMsgId(null);
     setChargementEnvoi(true);
     setQuestionTexte("");
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
+    }
+
+    // Déverrouiller la synthèse vocale pendant l'action utilisateur et stopper l'audio en cours
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+        if (lectureAuto) {
+          const amorce = new SpeechSynthesisUtterance(" ");
+          amorce.volume = 0;
+          window.speechSynthesis.speak(amorce);
+        }
+      } catch (e) {
+        // Ignorer
+      }
     }
 
     // Ajout optimiste du message de l'utilisateur dans l'affichage
@@ -293,6 +338,7 @@ function ContenuConsultation() {
       const reponseApi = await poserQuestionConversation(convId, texte, langue);
 
       // Mise à jour de la réponse dans la conversation active
+      const autoId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       setConversationActive((prev) => {
         if (!prev) return prev;
         const messagesModifies = [...prev.messages];
@@ -302,10 +348,12 @@ function ContenuConsultation() {
             ...messagesModifies[dernierIndex],
             reponse: reponseApi.reponse,
             sources: reponseApi.sources || [],
+            _autoLireId: autoId,
           };
         }
         return { ...prev, messages: messagesModifies };
       });
+      setAutoLireMsgId(autoId);
 
       // Rafraîchir la liste des conversations pour afficher le nouveau titre auto s'il a changé
       const majConversations = await listerConversations();
@@ -449,7 +497,7 @@ function ContenuConsultation() {
       )}
 
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 sm:w-80 bg-slate-50 dark:bg-slate-900/90 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-80 sm:w-96 bg-slate-50 dark:bg-slate-900/90 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 ease-in-out ${
           sidebarOuverte ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
@@ -468,13 +516,13 @@ function ContenuConsultation() {
         <div className="p-3 space-y-2">
           <button
             onClick={() => handleNouvelleConversation()}
-            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-sm transition-all shadow-sm active:scale-[0.99]"
+            className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-[22px] transition-all shadow-sm active:scale-[0.99]"
           >
             <span className="flex items-center gap-2">
-              <Plus className="w-4 h-4" />
+              <Plus className="w-5 h-5" />
               <span>Nouvelle consultation</span>
             </span>
-            <span className="text-[10px] bg-emerald-900/60 px-1.5 py-0.5 rounded font-mono">
+            <span className="text-[18px] bg-emerald-900/60 px-2 py-0.5 rounded font-mono">
               +
             </span>
           </button>
@@ -483,13 +531,13 @@ function ContenuConsultation() {
           {estAdmin && (
             <Link
               href="/admin"
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-amber-500/15 to-amber-600/20 hover:from-amber-500/30 hover:to-amber-600/30 text-amber-900 dark:text-amber-200 border border-amber-500/40 font-bold text-xs shadow-sm transition-all group"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-amber-500/15 to-amber-600/20 hover:from-amber-500/30 hover:to-amber-600/30 text-amber-900 dark:text-amber-200 border border-amber-500/40 font-bold text-[22px] shadow-sm transition-all group"
             >
               <span className="flex items-center gap-2">
-                <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform" />
+                <Shield className="w-5 h-5 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform" />
                 <span>Tableau de bord Admin</span>
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/30 text-amber-800 dark:text-amber-300">
+              <span className="px-2 py-0.5 rounded text-[18px] font-bold uppercase bg-amber-500/30 text-amber-800 dark:text-amber-300">
                 ADMIN
               </span>
             </Link>
@@ -498,7 +546,7 @@ function ContenuConsultation() {
 
         {/* Liste des conversations */}
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
-          <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="px-2 pb-1.5 text-[18px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Historique ({conversations.length})
           </div>
 
@@ -575,7 +623,7 @@ function ContenuConsultation() {
                       <div className="flex items-center gap-1 bg-rose-50 dark:bg-rose-950/80 px-1 py-0.5 rounded border border-rose-200 dark:border-rose-900">
                         <button
                           onClick={(e) => handleSupprimerConversation(conv.id, e)}
-                          className="text-[10px] text-rose-700 dark:text-rose-300 font-bold hover:underline"
+                          className="text-[18px] text-rose-700 dark:text-rose-300 font-bold hover:underline"
                         >
                           Confirmer
                         </button>
@@ -642,10 +690,10 @@ function ContenuConsultation() {
               {utilisateur?.nom_prenoms?.charAt(0).toUpperCase() || "U"}
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+              <div className="text-[18px] font-semibold text-slate-900 dark:text-white truncate">
                 {utilisateur?.nom_prenoms || "Utilisateur"}
               </div>
-              <div className="text-[10px] truncate">
+              <div className="text-[18px] truncate">
                 {estAdmin ? (
                   <span className="font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
                     <Shield className="w-3 h-3 inline" /> Admin Système
@@ -689,24 +737,37 @@ function ContenuConsultation() {
             </button>
 
             <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold text-slate-900 dark:text-white truncate max-w-xs sm:max-w-md">
+              <h1 className="text-[22px] font-bold text-slate-900 dark:text-white truncate max-w-xs sm:max-w-md">
                 {conversationActive?.titre || "Nouvelle consultation"}
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-800">
-                <Scale className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
+              <span className="hidden sm:inline-flex items-center gap-1 text-[18px] font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-2.5 py-0.5 rounded-full border border-slate-200 dark:border-slate-800">
+                <Scale className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Loi N° 2017-20</span>
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={basculerLectureAuto}
+              type="button"
+              title={lectureAuto ? "Désactiver la lecture vocale automatique" : "Activer la lecture vocale automatique"}
+              className={`inline-flex items-center gap-1.5 text-[18px] font-medium px-2.5 py-1.5 rounded-lg border transition-colors ${
+                lectureAuto
+                  ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300"
+                  : "border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-600 dark:text-slate-400"
+              }`}
+            >
+              {lectureAuto ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              <span className="hidden sm:inline">Lecture auto</span>
+            </button>
             <LanguageToggle compact />
             <ThemeToggle className="!p-1.5" />
             <button
               onClick={() => handleNouvelleConversation()}
-              className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors"
+              className="inline-flex items-center gap-1.5 text-[18px] font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 transition-colors"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-4 h-4" />
               <span className="hidden sm:inline">{t("chat.nouvelle")}</span>
             </button>
           </div>
@@ -742,10 +803,10 @@ function ContenuConsultation() {
                   <Scale className="w-7 h-7" />
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                <h2 className="text-[22px] font-bold text-slate-900 dark:text-white tracking-tight">
                   {t("chat.titre")}
                 </h2>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+                <p className="mt-2 text-[18px] text-slate-600 dark:text-slate-400 max-w-md mx-auto">
                   {t("chat.sousTitre")}
                 </p>
 
@@ -758,19 +819,19 @@ function ContenuConsultation() {
                       className="group p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 hover:bg-white dark:hover:bg-slate-900 hover:border-emerald-700 dark:hover:border-emerald-500 hover:shadow-sm transition-all flex flex-col justify-between"
                     >
                       <div>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+                        <span className="text-[18px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
                           {sug.livre}
                         </span>
-                        <h3 className="text-xs font-bold text-slate-900 dark:text-white mt-1 group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors">
+                        <h3 className="text-[22px] font-bold text-slate-900 dark:text-white mt-1 group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors">
                           {sug.titre}
                         </h3>
-                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                        <p className="text-[18px] text-slate-600 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                           « {sug.texte} »
                         </p>
                       </div>
-                      <div className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-400">
+                      <div className="mt-3 flex items-center gap-1 text-[18px] font-semibold text-emerald-800 dark:text-emerald-400">
                         <span>{t("chat.explorerCas")}</span>
-                        <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </div>
                     </button>
                   ))}
@@ -790,7 +851,7 @@ function ContenuConsultation() {
                     
                     {/* Message Utilisateur */}
                     <div className="flex justify-end">
-                      <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-emerald-800 text-white px-4 py-3 text-[14.5px] shadow-sm leading-relaxed whitespace-pre-wrap">
+                      <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-emerald-800 text-white px-4 py-3 text-[18px] shadow-sm leading-relaxed whitespace-pre-wrap">
                         {msg.question}
                       </div>
                     </div>
@@ -801,7 +862,7 @@ function ContenuConsultation() {
                         <div className="w-full rounded-2xl rounded-tl-sm bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
                           
                           {/* En-tête assistant + boutons d'actions */}
-                          <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2.5 text-xs text-slate-500">
+                          <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-2.5 text-[18px] text-slate-500">
                             <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-200">
                               <div className="w-5 h-5 rounded-md bg-emerald-800 text-white flex items-center justify-center">
                                 <Scale className="w-3 h-3" />
@@ -811,37 +872,41 @@ function ContenuConsultation() {
 
                             <div className="flex items-center gap-1.5">
                               {/* Lecteur audio vocal (voix française naturelle) */}
-                              <AudioLecteur texte={msg.reponse} />
+                              <AudioLecteur
+                                texte={msg.reponse}
+                                autoLire={lectureAuto && !!msg._autoLireId && msg._autoLireId === autoLireMsgId}
+                                onAutoLireDemarre={() => setAutoLireMsgId(null)}
+                              />
 
                               <button
                                 onClick={() => handleCopier(msg.reponse, index)}
-                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded text-[18px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
                                 title={t("chat.copier")}
                               >
                                 {copieIndex === index ? (
                                   <>
-                                    <CheckCheck className="w-3.5 h-3.5 text-emerald-600" />
+                                    <CheckCheck className="w-4 h-4 text-emerald-600" />
                                     <span className="text-emerald-600">{t("chat.copie")}</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Copy className="w-3.5 h-3.5" />
+                                    <Copy className="w-4 h-4" />
                                     <span>{t("chat.copier")}</span>
                                   </>
                                 )}
                               </button>
                               <button
                                 onClick={() => setSignalementMsg(msg)}
-                                className="inline-flex items-center gap-1 px-1.5 py-1 rounded text-[11px] font-medium text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors"
+                                className="inline-flex items-center gap-1 px-1.5 py-1 rounded text-[18px] font-medium text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors"
                                 title="Signaler une anomalie ou inexactitude juridique à l'administrateur"
                               >
-                                <AlertCircle className="w-3.5 h-3.5" />
+                                <AlertCircle className="w-4 h-4" />
                               </button>
                             </div>
                           </div>
 
                           {/* Contenu textuel de la réponse */}
-                          <div className="text-slate-800 dark:text-slate-200 text-[14.5px] leading-relaxed whitespace-pre-wrap font-normal">
+                          <div className="text-slate-800 dark:text-slate-200 text-[18px] leading-relaxed whitespace-pre-wrap font-normal">
                             {msg.reponse}
                           </div>
 
@@ -850,18 +915,18 @@ function ContenuConsultation() {
                             <div className="mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
                               <button
                                 onClick={() => toggleSources(index)}
-                                className="w-full flex items-center justify-between py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-400 hover:opacity-80 transition-opacity"
+                                className="w-full flex items-center justify-between py-1 text-[18px] font-semibold text-emerald-800 dark:text-emerald-400 hover:opacity-80 transition-opacity"
                               >
                                 <span className="flex items-center gap-1.5">
-                                  <BookOpen className="w-3.5 h-3.5" />
+                                  <BookOpen className="w-4 h-4" />
                                   <span>
                                     {sourcesListe.length} référence{sourcesListe.length > 1 ? "s" : ""} juridique{sourcesListe.length > 1 ? "s" : ""} citée{sourcesListe.length > 1 ? "s" : ""}
                                   </span>
                                 </span>
                                 {estDeplie ? (
-                                  <ChevronUp className="w-4 h-4" />
+                                  <ChevronUp className="w-5 h-5" />
                                 ) : (
-                                  <ChevronDown className="w-4 h-4" />
+                                  <ChevronDown className="w-5 h-5" />
                                 )}
                               </button>
 
@@ -870,13 +935,13 @@ function ContenuConsultation() {
                                   {sourcesListe.map((src, sIdx) => (
                                     <div
                                       key={sIdx}
-                                      className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed"
+                                      className="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[18px] text-slate-700 dark:text-slate-300 leading-relaxed"
                                     >
                                       <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white mb-1">
-                                        <Scale className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
+                                        <Scale className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                                         <span>Extrait #{sIdx + 1}</span>
                                       </div>
-                                      <p className="font-mono text-[11px] whitespace-pre-wrap text-slate-600 dark:text-slate-400">
+                                      <p className="font-mono text-[18px] whitespace-pre-wrap text-slate-600 dark:text-slate-400">
                                         {typeof src === "string" ? src : JSON.stringify(src, null, 2)}
                                       </p>
                                     </div>
@@ -898,13 +963,13 @@ function ContenuConsultation() {
             {/* Animation de réflexion / recherche en cours */}
             {chargementEnvoi && (
               <div className="flex justify-start">
-                <div className="w-full max-w-md rounded-2xl rounded-tl-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm text-xs text-slate-600 dark:text-slate-400 flex items-center gap-3">
-                  <Loader2 className="w-4 h-4 animate-spin text-emerald-700 dark:text-emerald-400 shrink-0" />
+                <div className="w-full max-w-md rounded-2xl rounded-tl-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm text-[18px] text-slate-600 dark:text-slate-400 flex items-center gap-3">
+                  <Loader2 className="w-5 h-5 animate-spin text-emerald-700 dark:text-emerald-400 shrink-0" />
                   <div className="space-y-0.5">
                     <div className="font-semibold text-slate-800 dark:text-slate-200">
                       Recherche dans le Code du Numérique...
                     </div>
-                    <div className="text-[11px] text-slate-500">
+                    <div className="text-[18px] text-slate-500">
                       Analyse des articles et formulation de la synthèse juridique
                     </div>
                   </div>
@@ -941,7 +1006,7 @@ function ContenuConsultation() {
                 rows={1}
                 placeholder={t("chat.placeholder")}
                 disabled={chargementEnvoi}
-                className="w-full max-h-44 bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none resize-none px-2 py-1 leading-relaxed"
+                className="w-full max-h-44 bg-transparent text-[18px] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none resize-none px-2 py-1 leading-relaxed"
               />
 
               <button
@@ -951,14 +1016,14 @@ function ContenuConsultation() {
                 title={t("chat.envoyer")}
               >
                 {chargementEnvoi ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (
-                  <Send className="w-4 h-4" />
+                  <Send className="w-5 h-5" />
                 )}
               </button>
             </form>
 
-            <div className="mt-2 text-center text-[11px] text-slate-400 dark:text-slate-500">
+            <div className="mt-2 text-center text-[18px] text-slate-400 dark:text-slate-500">
               {t("chat.avertissement")}
             </div>
           </div>
@@ -986,28 +1051,28 @@ function ContenuConsultation() {
             {signalementEnvoyeSucces ? (
               <div className="py-6 text-center space-y-2">
                 <Check className="w-8 h-8 text-emerald-600 mx-auto" />
-                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                <p className="text-[18px] font-semibold text-emerald-700 dark:text-emerald-400">
                   Signalement transmis avec succès à l'administration !
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[18px] text-slate-500">
                   Nos juristes et administrateurs examineront cette réponse pour enrichir le corpus.
                 </p>
               </div>
             ) : (
               <>
-                <p className="text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-[18px] text-slate-600 dark:text-slate-400">
                   Vous avez constaté une inexactitude, un manque d'article ou une ambiguïté ?
                   Votre retour permettra à l'administrateur d'ajuster le corpus juridique.
                 </p>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-[18px] font-semibold text-slate-700 dark:text-slate-300">
                     Motif du signalement
                   </label>
                   <select
                     value={motifSignalement}
                     onChange={(e) => setMotifSignalement(e.target.value)}
-                    className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5"
+                    className="w-full text-[18px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5"
                   >
                     <option value="reponse_inexacte">Réponse juridique inexacte ou incomplète</option>
                     <option value="article_manquant">Article ou livre de loi non cité / absent</option>
@@ -1017,7 +1082,7 @@ function ContenuConsultation() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-[18px] font-semibold text-slate-700 dark:text-slate-300">
                     Précision (facultatif)
                   </label>
                   <textarea
@@ -1025,7 +1090,7 @@ function ContenuConsultation() {
                     value={commentaireSignalement}
                     onChange={(e) => setCommentaireSignalement(e.target.value)}
                     placeholder="Expliquez ce qui devrait être rectifié ou précisé..."
-                    className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                    className="w-full text-[18px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-2.5 focus:outline-none focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
 
@@ -1033,14 +1098,14 @@ function ContenuConsultation() {
                   <button
                     onClick={() => setSignalementMsg(null)}
                     disabled={envoiSignalementEnCours}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-[22px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
                   >
                     Annuler
                   </button>
                   <button
                     onClick={handleEnvoyerSignalement}
                     disabled={envoiSignalementEnCours}
-                    className="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5"
+                    className="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-[22px] font-bold flex items-center gap-1.5"
                   >
                     {envoiSignalementEnCours && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>Envoyer à l'administrateur</span>

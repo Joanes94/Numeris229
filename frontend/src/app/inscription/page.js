@@ -310,7 +310,7 @@ export default function PageInscription() {
             <button
               type="submit"
               disabled={chargement || succes}
-              className="w-full mt-3 py-2.5 px-4 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm"
+              className="w-full mt-3 py-2.5 px-4 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-[22px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm"
             >
               {chargement ? (
                 <>

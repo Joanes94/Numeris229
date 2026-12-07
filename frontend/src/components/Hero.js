@@ -30,17 +30,17 @@ export default function Hero() {
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <Link
           href="/consultation"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-sm transition-colors shadow-sm"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-[22px] transition-colors shadow-sm"
         >
-          <Sparkles className="w-4 h-4" />
+          <Sparkles className="w-5 h-5" />
           <span>{t("hero.btnConsulter")}</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-5 h-5" />
         </Link>
         <Link
           href="/explorer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 font-medium text-sm transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300 font-medium text-[22px] transition-colors"
         >
-          <BookOpen className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+          <BookOpen className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
           <span>{t("hero.btnExplorer")}</span>
         </Link>
       </div>
@@ -48,28 +48,28 @@ export default function Hero() {
       {/* 3 points d'information sobres en bas de page */}
       <div className="mt-16 pt-12 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-3 gap-6 text-left">
         <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
-          <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm mb-1">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-[22px] mb-1">
             {t("feat.ragTitle")}
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-[18px] text-slate-600 dark:text-slate-400 leading-relaxed">
             {t("feat.ragDesc")}
           </p>
         </div>
 
         <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
-          <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm mb-1">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-[22px] mb-1">
             {t("feat.audioTitle")}
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-[18px] text-slate-600 dark:text-slate-400 leading-relaxed">
             {t("feat.audioDesc")}
           </p>
         </div>
 
         <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
-          <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm mb-1">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-[22px] mb-1">
             {t("feat.localTitle")}
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="text-[18px] text-slate-600 dark:text-slate-400 leading-relaxed">
             {t("feat.localDesc")}
           </p>
         </div>

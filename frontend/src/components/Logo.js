@@ -13,9 +13,9 @@ export default function Logo({ size = "md", withText = true, className = "" }) {
   };
 
   const textSizes = {
-    sm: "text-base",
-    md: "text-lg",
-    lg: "text-xl",
+    sm: "text-[20px]",
+    md: "text-[22px]",
+    lg: "text-2xl",
   };
 
   return (
@@ -47,7 +47,7 @@ export default function Logo({ size = "md", withText = true, className = "" }) {
             <span className={textSizes[size]}>Numeris</span>
             <span className="text-emerald-700 dark:text-emerald-400 font-bold">229</span>
           </div>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-normal">
+          <span className="text-[18px] text-slate-500 dark:text-slate-400 font-normal">
             Droit & Numérique du Bénin
           </span>
         </div>

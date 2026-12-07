@@ -126,9 +126,9 @@ export default function PageExplorer() {
           <div className="flex items-center gap-2">
             <Link
               href="/consultation"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[22px] font-semibold shadow-sm transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-4 h-4" />
               <span>{t("hero.btnConsulter")}</span>
             </Link>
             <LanguageToggle />
@@ -220,7 +220,7 @@ export default function PageExplorer() {
                 setRecherche("");
                 setLivreSelectionne("");
               }}
-              className="mt-4 px-4 py-2 rounded-lg bg-emerald-800 text-white text-xs font-semibold hover:bg-emerald-700"
+              className="mt-4 px-4 py-2 rounded-lg bg-emerald-800 text-white text-[22px] font-semibold hover:bg-emerald-700"
             >
               Réinitialiser la recherche
             </button>
@@ -235,13 +235,13 @@ export default function PageExplorer() {
                 <div>
                   {/* En-tête de carte : Numéro & Livre */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-xs tracking-wide">
-                      <Scale className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold text-[18px] tracking-wide">
+                      <Scale className="w-4 h-4" />
                       <span>Article {art.numero}</span>
                     </span>
 
                     {art.livre && (
-                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                      <span className="text-[18px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                         {art.livre}
                       </span>
                     )}
@@ -249,7 +249,7 @@ export default function PageExplorer() {
 
                   {/* Titre si existant */}
                   {art.titre && (
-                    <h2 className="text-base font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors">
+                    <h2 className="text-[22px] font-bold text-slate-900 dark:text-white mt-2 group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors">
                       {art.titre}
                     </h2>
                   )}
@@ -282,9 +282,9 @@ export default function PageExplorer() {
 
                     <button
                       onClick={() => interrogerAssistant(art)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-[22px] font-semibold transition-colors"
                     >
-                      <Sparkles className="w-3 h-3" />
+                      <Sparkles className="w-4 h-4" />
                       <span>{t("exp.interrogerIa")}</span>
                     </button>
                   </div>
@@ -364,31 +364,31 @@ export default function PageExplorer() {
             {/* Corps du texte complet */}
             <div className="p-6 overflow-y-auto space-y-4">
               {articleSelectionne.titre && (
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h3 className="text-[22px] font-bold text-slate-900 dark:text-white">
                   {articleSelectionne.titre}
                 </h3>
               )}
 
               {articleSelectionne.chapitre && (
-                <div className="text-xs font-semibold text-slate-500">
+                <div className="text-[18px] font-semibold text-slate-500">
                   {articleSelectionne.chapitre}
                 </div>
               )}
 
-              <div className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap font-serif">
+              <div className="text-[18px] text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap font-serif">
                 {articleSelectionne.texte}
               </div>
 
               {articleSelectionne.modifie_par && (
-                <div className="mt-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 text-xs">
+                <div className="mt-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-300 text-[18px]">
                   <span className="font-bold">{t("exp.modifiePar")}</span> {articleSelectionne.modifie_par}
                 </div>
               )}
             </div>
 
             {/* Pied du modal */}
-            <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between">
-              <span className="text-[11px] text-slate-500">
+            <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between gap-3">
+              <span className="text-[18px] text-slate-500">
                 {t("exp.loiTitre")}
               </span>
 
@@ -398,9 +398,9 @@ export default function PageExplorer() {
                   setArticleSelectionne(null);
                   interrogerAssistant(art);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[22px] font-semibold transition-colors shadow-sm"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-4 h-4" />
                 <span>{t("exp.poserQuestionIa")}</span>
               </button>
             </div>

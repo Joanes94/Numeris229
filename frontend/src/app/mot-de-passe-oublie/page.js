@@ -170,7 +170,7 @@ function FormulaireMotDePasseOublie() {
               <button
                 type="submit"
                 disabled={chargement}
-                className="w-full py-2.5 px-4 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-2.5 px-4 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-[22px] transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
               >
                 {chargement ? (
                   <>
@@ -193,7 +193,7 @@ function FormulaireMotDePasseOublie() {
                   <button
                     type="button"
                     onClick={() => setJeton(jetonGenere)}
-                    className="w-full py-2 px-3 rounded-lg bg-amber-700 hover:bg-amber-600 text-white font-medium text-xs transition-colors shadow-sm"
+                    className="w-full py-2 px-3 rounded-lg bg-amber-700 hover:bg-amber-600 text-white font-medium text-[22px] transition-colors shadow-sm"
                   >
                     👉 Définir le nouveau mot de passe avec ce jeton
                   </button>
@@ -271,7 +271,7 @@ function FormulaireMotDePasseOublie() {
               <button
                 type="submit"
                 disabled={chargement}
-                className="w-full py-2.5 px-4 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-2.5 px-4 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white font-medium text-[22px] transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
               >
                 {chargement ? (
                   <>

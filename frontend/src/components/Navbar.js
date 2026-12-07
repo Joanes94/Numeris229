@@ -34,17 +34,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
         {/* Logo & Navigation gauche */}
         <div className="flex items-center gap-6">
           <Logo size="md" />
 
-          <nav className="hidden md:flex items-center gap-4 text-xs font-semibold">
+          <nav className="hidden md:flex items-center gap-4 text-[18px] font-semibold">
             <Link
               href="/explorer"
               className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-emerald-800 dark:hover:text-emerald-400 transition-colors"
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="w-4 h-4" />
               <span>{t("nav.explorer")}</span>
             </Link>
             <Link
@@ -69,7 +69,7 @@ export default function Navbar() {
         </div>
 
         {/* Liens d'accès direct, Toggle Langue & Toggle thème */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <LanguageToggle />
           <ThemeToggle />
 
@@ -78,10 +78,10 @@ export default function Navbar() {
               {estAdmin && (
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-xs font-bold transition-all shadow-sm ring-1 ring-amber-500/20"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-[22px] font-bold transition-all shadow-sm ring-1 ring-amber-500/20"
                   title="Tableau de bord Administrateur"
                 >
-                  <Shield className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <Shield className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                   <span>Espace Admin</span>
                 </Link>
               )}
@@ -90,13 +90,13 @@ export default function Navbar() {
                 className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 title={t("nav.profil")}
               >
-                <User className="w-4 h-4" />
+                <User className="w-5 h-5" />
               </Link>
               <Link
                 href="/consultation"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[22px] font-semibold transition-colors shadow-sm"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <Sparkles className="w-4 h-4" />
                 <span>{t("nav.consultation")}</span>
               </Link>
             </>
@@ -104,13 +104,13 @@ export default function Navbar() {
             <>
               <Link
                 href="/connexion"
-                className="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+                className="px-3 py-1.5 text-[18px] font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 {t("nav.connexion")}
               </Link>
               <Link
                 href="/inscription"
-                className="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-medium transition-colors shadow-sm"
+                className="px-3.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[22px] font-medium transition-colors shadow-sm"
               >
                 {t("nav.inscription")}
               </Link>

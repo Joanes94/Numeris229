@@ -128,11 +128,13 @@ class Pipeline:
                 mots_significatifs = [w for w in re.findall(r"\w+", question_propre.lower()) if len(w) > 3 and w not in STOPWORDS_FR]
                 # Si la question contient une interrogation thématique spécifique autour de cet article
                 if len(mots_significatifs) > 3:
-                    autres_docs = self.retriever.rechercher(question_propre, n=10)
+                    autres_docs = self.retriever.rechercher(question_propre, n=12)
                     tous_candidats = docs_article + [d for d in autres_docs if str(d["meta"]["numero_article"]) != str(num_trouve)]
-                    documents = self.reranker.reclasser(question_propre, tous_candidats, top_k=3)
+                    classes = self.reranker.reclasser(question_propre, tous_candidats, top_k=6)
+                    pertinents = self._filtrer_candidats_pertinents(classes)
+                    documents = self.generator._regrouper_documents(pertinents, max_articles=3)
                 else:
-                    documents = docs_article[:3]
+                    documents = self.generator._regrouper_documents(docs_article[:5], max_articles=1)
             else:
                 msg_introuvable = f"Article {num_trouve} was not found in the Benin Digital Code." if is_en else f"L'article {num_trouve} n'a pas été trouvé dans les dispositions du Code du Numérique."
                 return {
@@ -174,34 +176,26 @@ class Pipeline:
                     "sources": []
                 }
 
-            documents = self.reranker.reclasser(question_propre, candidats, top_k=3)
+            classes = self.reranker.reclasser(question_propre, candidats, top_k=6)
 
             # Règle anti-hors-périmètre 2 :
             # Vérification de sécurité du score de pertinence du reranker (Cross-Encoder)
-            score_top = documents[0].get("score_reranker", 0.0)
+            score_top = classes[0].get("score_reranker", 0.0)
             if score_top < -0.6 or (score_top < 0.0 and score_dense < 0.58 and not is_en):
                 return {
                     "reponse": message_hors_perimetre(is_en),
                     "sources": []
                 }
 
+            pertinents = self._filtrer_candidats_pertinents(classes)
+            documents = self.generator._regrouper_documents(pertinents, max_articles=3)
+
         # 3. Génération de la réponse avec le LLM
         try:
             reponse = self.generator.generer(question_propre, documents, langue=langue)
         except Exception as e:
             print(f"[Erreur Générateur] : {e}")
-            doc_secours = documents[0]
-            score_top = doc_secours.get("score_reranker", 1.0)
-            if "score_reranker" in doc_secours and score_top < 0.2 and doc_secours.get("score_dense", 0.0) < 0.60:
-                return {"reponse": message_hors_perimetre(is_en), "sources": []}
-
-            num = doc_secours['meta']['numero_article']
-            titre = doc_secours['meta'].get('titre_article', '').strip()
-            entete = f"Article {num}" + (f" ({titre})" if titre else "")
-            if is_en:
-                reponse = f"According to {entete} of the Benin Digital Code:\n\n{doc_secours['texte'].strip()}"
-            else:
-                reponse = f"Selon l'{entete} du Code du Numérique :\n\n{doc_secours['texte'].strip()}"
+            reponse = self.generator.generer_secours(documents, is_en=is_en)
 
         # 4. Vérification si la réponse est hors-périmètre
         rep_clean = reponse.strip().lower()
@@ -215,9 +209,10 @@ class Pipeline:
                 "sources": []
             }
 
-        # 5. Construction des sources juridiques uniques
+        # 5. Construction des sources juridiques uniques (alignées sur le contexte envoyé au LLM)
         vus = set()
         sources = []
+        numeros_articles = []
         for d in documents:
             num = str(d["meta"]["numero_article"])
             titre = d["meta"].get("titre_article", "")
@@ -225,16 +220,31 @@ class Pipeline:
             if num not in vus:
                 vus.add(num)
                 sources.append(label)
+                numeros_articles.append(num)
 
-        # Si la réponse ne commence pas déjà par mentionner l'article
+        # Si la réponse ne mentionne pas déjà les articles en ouverture, on ajoute l'en-tête adapté
         reponse_finale = reponse.strip()
-        if is_en:
-            if not re.search(r"^(according|under|in accordance|article|the article)", reponse_finale, re.IGNORECASE):
-                article_principal = documents[0]["meta"]["numero_article"]
-                reponse_finale = f"According to Article {article_principal} of the Digital Code: {reponse_finale}"
-        else:
-            if not re.search(r"^(selon|d'apr[eè]s|l'article|les articles)", reponse_finale, re.IGNORECASE):
-                article_principal = documents[0]["meta"]["numero_article"]
-                reponse_finale = f"Selon l'article {article_principal} du Code du Numérique : {reponse_finale}"
+        if numeros_articles and not re.search(r"\barticles?\b", reponse_finale[:140], re.IGNORECASE):
+            liste_articles = self.generator._formater_numeros(numeros_articles, is_en=is_en)
+            if is_en:
+                if len(numeros_articles) > 1:
+                    reponse_finale = f"According to Articles {liste_articles} of the Benin Digital Code:\n\n{reponse_finale}"
+                else:
+                    reponse_finale = f"According to Article {numeros_articles[0]} of the Benin Digital Code: {reponse_finale}"
+            else:
+                if len(numeros_articles) > 1:
+                    reponse_finale = f"Selon les articles {liste_articles} du Code du Numérique :\n\n{reponse_finale}"
+                else:
+                    reponse_finale = f"Selon l'article {numeros_articles[0]} du Code du Numérique : {reponse_finale}"
 
         return {"reponse": reponse_finale, "sources": sources}
+
+    @staticmethod
+    def _filtrer_candidats_pertinents(classes: list, seuil_secondaire: float = -1.5) -> list:
+        if not classes:
+            return []
+        filtres = [classes[0]]
+        for d in classes[1:]:
+            if "score_reranker" not in d or d["score_reranker"] >= seuil_secondaire:
+                filtres.append(d)
+        return filtres

@@ -79,9 +79,9 @@ export default function PageAPropos() {
           <div className="flex items-center gap-3">
             <Link
               href="/consultation"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-[22px] font-semibold shadow-sm transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-4 h-4" />
               <span>{t("hero.btnConsulter")}</span>
             </Link>
             <LanguageToggle />
@@ -116,7 +116,7 @@ export default function PageAPropos() {
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
                 {t("apropos.loiTitre")}
               </h2>
               <p className="text-xs text-slate-500">{t("apropos.loiDate")}</p>
@@ -134,7 +134,7 @@ export default function PageAPropos() {
 
         {/* Section 2 : Les 7 Livres du Code */}
         <section className="space-y-4">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-[22px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FileCheck2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
             <span>{t("apropos.livresTitre")}</span>
           </h2>
@@ -145,10 +145,10 @@ export default function PageAPropos() {
                 key={idx}
                 className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5"
               >
-                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+                <span className="text-[18px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
                   {livre.num}
                 </span>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-[22px] font-bold text-slate-900 dark:text-white">
                   {livre.titre}
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -166,7 +166,7 @@ export default function PageAPropos() {
               <Cpu className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
                 {t("apropos.ragTitre")}
               </h2>
               <p className="text-xs text-slate-500">{t("apropos.ragSousTitre")}</p>
@@ -204,10 +204,10 @@ export default function PageAPropos() {
         <div className="text-center pt-4">
           <Link
             href="/consultation"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-sm transition-all shadow-md active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-[22px] transition-all shadow-md active:scale-95"
           >
             <span>{t("apropos.btnDemarrer")}</span>
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-5 h-5" />
           </Link>
         </div>
 

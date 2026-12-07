@@ -1,0 +1,522 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[paperwidth=338.67mm,paperheight=190.5mm,margin=0pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{NavyBlue}{RGB}{11,46,78}
+\definecolor{TealBrand}{RGB}{6,104,107}
+\definecolor{DarkTeal}{RGB}{4,61,62}
+\definecolor{CardBg}{RGB}{238,244,247}
+\definecolor{CardBorder}{RGB}{210,224,232}
+\definecolor{AmberBar}{RGB}{158,107,8}
+\definecolor{AmberBg}{RGB}{253,248,238}
+\definecolor{Muted}{RGB}{75,92,108}
+
+\newcommand{\TotalSlides}{24}
+
+% En-tete + Pied de page pour chaque slide de contenu
+\newcommand{\SlideStart}[2]{%
+  \clearpage
+  \begin{tikzpicture}[remember picture,overlay]
+    % Logos haut
+    \node[anchor=north west,xshift=0.9cm,yshift=-0.45cm] at (current page.north west) {\includegraphics[height=1.7cm]{assets/logo_uac.png}};
+    \node[anchor=north east,xshift=-0.9cm,yshift=-0.52cm] at (current page.north east) {\includegraphics[height=1.55cm]{assets/logo_ifri.png}};
+    % Titre centre
+    \node[anchor=center,yshift=-1.3cm] at (current page.north) {\color{NavyBlue}\fontsize{23}{27}\selectfont\bfseries #1};
+    % Ligne teal
+    \draw[TealBrand,line width=1.4pt] ([xshift=1.1cm,yshift=-2.35cm]current page.north west) -- ([xshift=-1.1cm,yshift=-2.35cm]current page.north east);
+    % Pied de page gauche & droite
+    \fill[DarkTeal] (current page.south west) rectangle ([xshift=26.3cm,yshift=0.72cm]current page.south west);
+    \fill[NavyBlue] ([xshift=26.3cm]current page.south west) rectangle ([yshift=0.72cm]current page.south east);
+    \node[anchor=west,xshift=0.6cm,yshift=0.36cm] at (current page.south west) {\color{white}\small\bfseries Assistant juridique béninois --- Code du Numérique (Numeris229)};
+    \node[anchor=east,xshift=-0.65cm,yshift=0.36cm] at (current page.south east) {\color{white}\small\bfseries #2 / \TotalSlides};
+  \end{tikzpicture}%
+  \par\noindent\rule{0pt}{2.25cm}\par\noindent
+  \hspace*{1.1cm}\begin{minipage}[t][15.3cm][t]{31.66cm}
+}
+\newcommand{\SlideEnd}{%
+  \end{minipage}
+}
+
+\newtcolorbox{tealcard}[2][]{%
+  colback=CardBg, colframe=CardBorder,
+  colbacktitle=TealBrand, coltitle=white, fonttitle=\bfseries\large,
+  arc=3mm, boxrule=0.8pt, top=3mm, bottom=3mm, left=4mm, right=4mm,
+  title=#2, #1
+}
+\newtcolorbox{navycard}[2][]{%
+  colback=CardBg, colframe=CardBorder,
+  colbacktitle=NavyBlue, coltitle=white, fonttitle=\bfseries\large,
+  arc=3mm, boxrule=0.8pt, top=3mm, bottom=3mm, left=4mm, right=4mm,
+  title=#2, #1
+}
+\newtcolorbox{ambercard}[2][]{%
+  colback=AmberBg, colframe=AmberBar!45,
+  colbacktitle=AmberBar, coltitle=white, fonttitle=\bfseries\large,
+  arc=3mm, boxrule=0.8pt, top=3mm, bottom=3mm, left=4mm, right=4mm,
+  title=#2, #1
+}
+\newcommand{\panelbadge}[2][TealBrand]{%
+  \begin{tcolorbox}[colback=#1,colframe=#1,coltext=white,arc=2mm,boxrule=0pt,top=1.6mm,bottom=1.6mm,left=3mm,right=3mm,halign=center,fontupper=\bfseries\normalsize]
+    #2
+  \end{tcolorbox}\vspace{0.15cm}
+}
+\newcommand{\tbullet}{{\color{TealBrand}\textbullet}\hspace{0.3cm}}
+
+\begin{document}
+
+% ============================================================
+% SLIDE 1 : PAGE DE GARDE
+% ============================================================
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=north west,xshift=1.1cm,yshift=-0.65cm] at (current page.north west) {\includegraphics[height=2.3cm]{assets/logo_uac.png}};
+  \node[anchor=north east,xshift=-1.1cm,yshift=-0.72cm] at (current page.north east) {\includegraphics[height=2.1cm]{assets/logo_ifri.png}};
+\end{tikzpicture}
+\vspace*{3.6cm}
+\begin{center}
+  {\color{NavyBlue}\fontsize{30}{38}\selectfont\bfseries
+  Conception et implémentation d'un assistant\\[0.15em]
+  conversationnel intelligent\\[0.15em]
+  pour la compréhension du Code du Numérique\\[0.15em]
+  en République du Bénin\par}
+  \vspace{0.75cm}
+  {\color{TealBrand}\rule{10cm}{2pt}}\\[0.85cm]
+  {\fontsize{20}{24}\selectfont\bfseries Yélian Joanès Domicov AZON}\\[0.45cm]
+  {\fontsize{16}{20}\selectfont Encadrant : \textbf{Armand ACCROMBESSI}}\\[0.35cm]
+  {\fontsize{15}{20}\selectfont\color{Muted} Licence en Informatique --- Génie Logiciel}\\
+  {\fontsize{15}{20}\selectfont\color{Muted} IFRI --- Université d'Abomey-Calavi}\\[0.15cm]
+  {\fontsize{15}{20}\selectfont\bfseries\color{TealBrand} 2026--2027}
+\end{center}
+
+% ============================================================
+% SLIDE 2 : PLAN
+% ============================================================
+\SlideStart{Plan de la présentation}{2}
+\vspace*{0.6cm}\hspace*{1.2cm}\begin{minipage}{28cm}
+\fontsize{21}{32}\selectfont
+\tbullet Introduction\\[0.3cm]
+\tbullet Revue de littérature\\[0.3cm]
+\tbullet \textbf{\color{NavyBlue}Analyse, conception et choix techniques}\\[0.3cm]
+\tbullet Démonstration du prototype\\[0.3cm]
+\tbullet Évaluations et perspectives\\[0.3cm]
+\tbullet Conclusion générale\\[0.3cm]
+\tbullet Mot de fin
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 3 : CONTEXTE
+% ============================================================
+\SlideStart{Contexte}{3}
+\vspace*{0.5cm}\hspace*{0.6cm}\begin{minipage}{29.8cm}
+\fontsize{19}{28}\selectfont
+{\color{TealBrand}\textbf{--}}\hspace{0.35cm}\textbf{\color{NavyBlue}Accès difficile au Code du Numérique :} son vocabulaire juridique et technique complique la recherche d'une disposition précise.\\[0.55cm]
+{\color{TealBrand}\textbf{--}}\hspace{0.35cm}\textbf{\color{NavyBlue}Corpus volumineux :} 629 articles répartis en sept livres (Livre Préliminaire et Livres I à VI), titres et chapitres.\\[0.55cm]
+{\color{TealBrand}\textbf{--}}\hspace{0.35cm}\textbf{\color{NavyBlue}Textes modifiés :} la Loi N° 2020-35 modifie la Loi N° 2017-20 ; consulter une version obsolète expose à des erreurs.\\[0.55cm]
+{\color{TealBrand}\textbf{--}}\hspace{0.35cm}\textbf{\color{NavyBlue}Risque juridique :} une réponse plausible mais erronée ou non sourcée fragilise la confiance des usagers.
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 4 : PROBLEMATIQUE
+% ============================================================
+\SlideStart{Problématique}{4}
+\vspace*{2.6cm}
+\begin{center}
+\begin{tcolorbox}[width=28.5cm,colback=CardBg,colframe=TealBrand,arc=4mm,boxrule=1.5pt,top=14mm,bottom=14mm,left=12mm,right=12mm,halign=center]
+  {\color{NavyBlue}\fontsize{26}{36}\selectfont\bfseries Comment interroger simplement le Code du Numérique et obtenir une réponse explicable, vérifiable et reliée à ses articles officiels ?}
+\end{tcolorbox}
+\end{center}
+\SlideEnd
+
+% ============================================================
+% SLIDE 5 : OBJECTIFS
+% ============================================================
+\SlideStart{Objectifs du mémoire}{5}
+\vspace*{1.0cm}
+\begin{minipage}[t]{15.2cm}
+  \begin{tealcard}[height=7.8cm]{Objectif général}
+    \fontsize{16}{24}\selectfont
+    Concevoir et implémenter un assistant conversationnel fondé sur le RAG souverain pour répondre de façon fiable, explicable et sourcée aux questions relatives au Code du Numérique béninois.
+  \end{tealcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{15.5cm}
+  \begin{tealcard}[height=10.2cm]{Objectifs spécifiques}
+    \fontsize{15.5}{23}\selectfont
+    \tbullet Consolider et structurer le corpus juridique (Lois 2017-20 et 2020-35).\\[0.3cm]
+    \tbullet Retrouver les articles par recherche directe ou hybride.\\[0.3cm]
+    \tbullet Développer une interface web simple, bilingue et accessible (TTS).\\[0.3cm]
+    \tbullet Sécuriser l'API REST (JWT / RBAC), superviser le RAG et tester les routes.
+  \end{tealcard}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 6 : FONDEMENTS
+% ============================================================
+\SlideStart{Fondements conceptuels et cadre juridique}{6}
+\vspace*{0.5cm}
+\begin{minipage}[t]{15.3cm}
+  \begin{tealcard}[height=11.6cm]{Notions mobilisées}
+    \fontsize{15.5}{23}\selectfont
+    \tbullet Un agent conversationnel permet l'interrogation en langage naturel.\\[0.35cm]
+    \tbullet Un LLM formule des réponses fluides, mais expose aux hallucinations.\\[0.35cm]
+    \tbullet Le RAG ancre la génération dans des extraits officiels vérifiés.\\[0.35cm]
+    \tbullet Embeddings denses (Solon), TF-IDF et Cross-Encoder améliorent la précision.
+  \end{tealcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{15.3cm}
+  \begin{tealcard}[height=11.6cm]{Corpus juridique ciblé}
+    \fontsize{15.5}{23}\selectfont
+    \tbullet Code du Numérique : Loi N° 2017-20, modifiée par la Loi N° 2020-35.\\[0.35cm]
+    \tbullet Sept livres : communications électroniques, confiance numérique, e-commerce, cybersécurité, données personnelles (APDP) et cybercriminalité (CRIET).\\[0.35cm]
+    \tbullet Corpus consolidé indexé : 629 articles découpés en 1 694 fragments.
+  \end{tealcard}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 7 : LAWPAVILION
+% ============================================================
+\SlideStart{Solution juridique et professionnelle : LawPavilion}{7}
+\begin{minipage}[c]{15.0cm}
+  \centering
+  \includegraphics[width=14.4cm,height=13.0cm,keepaspectratio]{assets/lawpavilion.png}\\[0.2cm]
+  {\small\color{Muted} LawPavilion --- recherche juridique professionnelle, Nigeria}
+\end{minipage}\hfill
+\begin{minipage}[c]{15.0cm}
+  \begin{tealcard}{Autres références étudiées}
+    \fontsize{16}{24}\selectfont
+    Jurisprudence.cc (espace OHADA), Juribot, JuridiqueIA, AideJuridique.ai et TIMI AI (assistant juridique nigérian). Des solutions souvent payantes ou orientées professionnels.
+  \end{tealcard}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 8 : WAKILI
+% ============================================================
+\SlideStart{Assistant citoyen : Wakili.org}{8}
+\vspace*{1.6cm}
+\begin{center}
+  \includegraphics[width=19cm,height=7.5cm,keepaspectratio]{assets/wakili.png}\\[0.9cm]
+  {\large\color{Muted} Wakili.org --- assistance juridique citoyenne (Kenya), au côté d'EMY 101 (Côte d'Ivoire) et JusticePadi (Nigeria)}
+\end{center}
+\SlideEnd
+
+% ============================================================
+% SLIDE 9 : POSITIONNEMENT
+% ============================================================
+\SlideStart{Positionnement du projet au Bénin}{9}
+\vspace*{2.2cm}
+\begin{center}
+\begin{tcolorbox}[width=29.0cm,colback=CardBg,colframe=TealBrand,arc=4mm,boxrule=1.5pt,top=12mm,bottom=12mm,left=10mm,right=10mm,halign=center]
+  {\color{NavyBlue}\fontsize{21}{31}\selectfont GPT BJ facilite déjà le dialogue sur plusieurs textes béninois. Notre projet cible un besoin complémentaire : un assistant spécialisé et souverain dédié au Code du Numérique consolidé, délivrant des réponses traçables, vérifiables et systématiquement rattachées aux articles.}
+\end{tcolorbox}
+\end{center}
+\SlideEnd
+
+% ============================================================
+% SLIDE 10 : INTRO CONCEPTION
+% ============================================================
+\SlideStart{Introduction à l'analyse et à la conception}{10}
+\vspace*{1.0cm}
+\begin{tealcard}{Démarche de modélisation UML \& Pipeline IA}
+  \fontsize{17.5}{26}\selectfont
+  La conception s'appuie sur quatre vues UML complémentaires (cas d'utilisation, classes, séquence, activités) ainsi que sur l'architecture du pipeline RAG souverain, assurant une traçabilité complète des besoins métier jusqu'à l'implémentation.
+\end{tealcard}
+\vspace*{2.0cm}
+\begin{center}
+  {\color{TealBrand}\fontsize{22}{28}\selectfont\bfseries Des besoins métier à l'architecture logicielle et au moteur d'inférence RAG}
+\end{center}
+\SlideEnd
+
+% ============================================================
+% SLIDE 11 : DIAGRAMME DE CAS D'UTILISATION (2 VOLETS GEANTS)
+% ============================================================
+\SlideStart{Diagramme de cas d'utilisation (Acteurs \& Fonctionnalités)}{11}
+\begin{minipage}[t]{15.4cm}
+  \panelbadge[TealBrand]{1. Consultation, RAG \& Synthèse vocale (Citoyen / LLM)}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=14.9cm,height=13.3cm,keepaspectratio]{assets/dcu_top.png}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{15.4cm}
+  \panelbadge[NavyBlue]{2. Compte, Conformité Livre V \& Admin (Héritage Citoyen)}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=14.9cm,height=13.3cm,keepaspectratio]{assets/dcu_bot.png}
+  \end{tcolorbox}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 12 : DIAGRAMME DE CLASSES (1/2)
+% ============================================================
+\SlideStart{Diagramme de classes (1/2) --- Couche Applicative \& Données}{12}
+\begin{minipage}[c]{16.0cm}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=15.5cm,height=14.3cm,keepaspectratio]{assets/dc_top.png}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{14.9cm}
+  \begin{navycard}{Structure applicative \& Base PostgreSQL}
+    \fontsize{14.5}{21}\selectfont
+    \tbullet \textbf{\color{NavyBlue}Couche Applicative :} \texttt{AuthController}, \texttt{AdminController}, \texttt{ApiController} et \texttt{SecuriteService} (JWT + bcrypt).\\[0.35cm]
+    \tbullet \textbf{\color{NavyBlue}Espace Utilisateur :} \texttt{Utilisateur (1) -- (0..*) Conversation (1) -- (0..*) Message} (suppression en cascade, Livre V).\\[0.35cm]
+    \tbullet \textbf{\color{NavyBlue}Observabilité \& Modération :} \texttt{Signalement} et \texttt{JournalRequete} (suivi via \texttt{temps\_reponse\_ms} et \texttt{est\_succes}).\\[0.35cm]
+    \tbullet \textbf{\color{NavyBlue}Sécurité :} \texttt{JetonReinitialisation} pour le recouvrement temporaire de mot de passe.
+  \end{navycard}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 13 : DIAGRAMME DE CLASSES (2/2) - PIPELINE RAG
+% ============================================================
+\SlideStart{Diagramme de classes (2/2) --- Pipeline RAG Juridique}{13}
+\panelbadge[TealBrand]{Orchestration du moteur d'inférence : Pipeline, Retriever (Solon + TF-IDF), Reranker \& Generator}
+\begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1.5mm,bottom=1.5mm,left=1.5mm,right=1.5mm,halign=center]
+  \includegraphics[width=30.8cm,height=13.4cm,keepaspectratio]{assets/dc_rag.png}
+\end{tcolorbox}
+\SlideEnd
+
+% ============================================================
+% SLIDE 14 : DIAGRAMME DE SEQUENCE (2 VOLETS GEANTS)
+% ============================================================
+\SlideStart{Diagramme de séquence --- Consultation juridique (Messages 1 à 27)}{14}
+\begin{minipage}[t]{15.55cm}
+  \panelbadge[TealBrand]{Msg 1--15 : Auth JWT \& Recherche (Directe vs Hybride + Reranker)}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=15.1cm,height=13.5cm,keepaspectratio]{assets/ds_p1.png}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{15.55cm}
+  \panelbadge[NavyBlue]{Msg 16--27 : Garde-fou ($\le -8{,}0$), LLM / Repli \& Journalisation}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=15.1cm,height=13.5cm,keepaspectratio]{assets/ds_p2.png}
+  \end{tcolorbox}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 15 : DIAGRAMME D'ACTIVITES (1/2)
+% ============================================================
+\SlideStart{Diagramme d'activités (1/2) --- Contrôle JWT, Routage \& Recherche}{15}
+\begin{minipage}[c]{18.6cm}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=18.1cm,height=14.4cm,keepaspectratio]{assets/da_p1.png}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{12.3cm}
+  \begin{tealcard}{Logique de routage \& récupération}
+    \fontsize{14.5}{21}\selectfont
+    \tbullet \textbf{\color{NavyBlue}Contrôle d'accès :} rejet immédiat HTTP 401/403 si jeton invalide ou compte suspendu.\\[0.4cm]
+    \tbullet \textbf{\color{NavyBlue}Branche directe (Regex) :} extraction instantanée par index de numéro d'article, \textbf{sans appel au Reranker}.\\[0.4cm]
+    \tbullet \textbf{\color{NavyBlue}Branche sémantique (Fork/Join) :} calcul parallèle Solon (768-dim) et TF-IDF, fusion $55\% / 45\%$, Top-15 puis CamemBERT.
+  \end{tealcard}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 16 : DIAGRAMME D'ACTIVITES (2/2)
+% ============================================================
+\SlideStart{Diagramme d'activités (2/2) --- Garde-fou, Génération \& Persistance}{16}
+\panelbadge[NavyBlue]{Seuil de rejet (score $\le -8{,}0$), Génération Ollama / Clause de sauvegarde ($< 120$ s) \& Télémétrie}
+\begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1.5mm,bottom=1.5mm,left=1.5mm,right=1.5mm,halign=center]
+  \includegraphics[width=30.8cm,height=13.5cm,keepaspectratio]{assets/da_p2.png}
+\end{tcolorbox}
+\SlideEnd
+
+% ============================================================
+% SLIDE 17 : ARCHITECTURE PIPELINE RAG GLOBAL
+% ============================================================
+\SlideStart{Architecture globale du Pipeline RAG souverain}{17}
+\begin{minipage}[t]{16.2cm}
+  \panelbadge[TealBrand]{Phase 1 : Préparation \& Ingestion hors-ligne}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=15.7cm,height=6.7cm,keepaspectratio]{assets/rag_p1.png}
+  \end{tcolorbox}
+  \vspace{0.25cm}
+  \begin{navycard}{Mécanismes clés de fiabilité}
+    \fontsize{13}{18.5}\selectfont
+    \tbullet Extraction directe déterministe sans Reranker pour les numéros d'articles.\\[0.18cm]
+    \tbullet Fusion hybride $55\%$ Solon + $45\%$ TF-IDF puis Cross-Encoder CamemBERT.\\[0.18cm]
+    \tbullet Garde-fou strict (score $\le -8{,}0$) et clause de sauvegarde dégradée ($< 120$ s).
+  \end{navycard}
+\end{minipage}\hfill
+\begin{minipage}[t]{14.6cm}
+  \panelbadge[TealBrand]{Phase 2 : Inférence RAG en temps réel}
+  \begin{tcolorbox}[colback=white,colframe=CardBorder,boxrule=0.8pt,arc=1.5mm,top=1mm,bottom=1mm,left=1mm,right=1mm,halign=center]
+    \includegraphics[width=14.1cm,height=13.4cm,keepaspectratio]{assets/rag_p2.png}
+  \end{tcolorbox}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 18 : CHOIX TECHNIQUES
+% ============================================================
+\SlideStart{Architecture logicielle et choix techniques}{18}
+\vspace*{0.5cm}
+\begin{minipage}[t]{7.4cm}
+  \begin{tcolorbox}[colback=CardBg,colframe=CardBorder,arc=3mm,boxrule=0.8pt,height=12.0cm,valign=center,halign=center]
+    \includegraphics[width=6.1cm,height=5.0cm,keepaspectratio]{assets/tech_front.png}\\[0.9cm]
+    {\color{NavyBlue}\Large\bfseries Interface}\\[0.25cm]
+    {\normalsize Next.js 14 \& React 18}\\[0.15cm]
+    {\small\color{Muted} Tailwind CSS, i18n, TTS}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{7.4cm}
+  \begin{tcolorbox}[colback=CardBg,colframe=CardBorder,arc=3mm,boxrule=0.8pt,height=12.0cm,valign=center,halign=center]
+    \includegraphics[width=6.1cm,height=5.0cm,keepaspectratio]{assets/tech_back.png}\\[0.9cm]
+    {\color{NavyBlue}\Large\bfseries Backend}\\[0.25cm]
+    {\normalsize FastAPI \& Python}\\[0.15cm]
+    {\small\color{Muted} Pydantic, JWT, RBAC}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{7.4cm}
+  \begin{tcolorbox}[colback=CardBg,colframe=CardBorder,arc=3mm,boxrule=0.8pt,height=12.0cm,valign=center,halign=center]
+    \includegraphics[width=6.1cm,height=5.0cm,keepaspectratio]{assets/tech_db.png}\\[0.9cm]
+    {\color{NavyBlue}\Large\bfseries Base de données}\\[0.25cm]
+    {\normalsize PostgreSQL Neon.tech}\\[0.15cm]
+    {\small\color{Muted} SQLAlchemy 2.0}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{7.4cm}
+  \begin{tcolorbox}[colback=CardBg,colframe=CardBorder,arc=3mm,boxrule=0.8pt,height=12.0cm,valign=center,halign=center]
+    \includegraphics[width=6.1cm,height=5.0cm,keepaspectratio]{assets/tech_llm.png}\\[0.9cm]
+    {\color{NavyBlue}\Large\bfseries IA locale souveraine}\\[0.25cm]
+    {\normalsize Ollama \& Gemma 3 (1B)}\\[0.15cm]
+    {\small\color{Muted} Solon, TF-IDF, CamemBERT}
+  \end{tcolorbox}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 19 : DEMONSTRATION
+% ============================================================
+\SlideStart{Démonstration du prototype}{19}
+\vspace*{0.6cm}
+\begin{tealcard}{Parcours présenté}
+  \fontsize{17.5}{26}\selectfont
+  \textbf{\color{TealBrand}1.}\hspace{0.35cm}Explorer le Code du Numérique et retrouver un article par numéro ou par mot-clé.\\[0.35cm]
+  \textbf{\color{TealBrand}2.}\hspace{0.35cm}Poser une question juridique en langage naturel (et tester une question hors-périmètre).\\[0.35cm]
+  \textbf{\color{TealBrand}3.}\hspace{0.35cm}Examiner la réponse, les références légales citées et les extraits officiels dépliables.\\[0.35cm]
+  \textbf{\color{TealBrand}4.}\hspace{0.35cm}Présenter l'historique des sessions, la synthèse vocale (TTS) et l'espace d'administration (/admin).
+\end{tealcard}
+\vspace*{1.6cm}
+\begin{center}
+  {\color{TealBrand}\fontsize{24}{30}\selectfont\bfseries Démonstration en direct de la plateforme}
+\end{center}
+\SlideEnd
+
+% ============================================================
+% SLIDE 20 : VALIDATION
+% ============================================================
+\SlideStart{Validation fonctionnelle et sécurité}{20}
+\vspace*{1.0cm}
+\begin{minipage}[t]{15.0cm}
+  \begin{tealcard}[height=8.4cm,halign=center]{API REST}
+    \vspace*{0.3cm}
+    {\color{TealBrand}\fontsize{52}{58}\selectfont\bfseries 21 / 21}\\[0.5cm]
+    {\fontsize{16}{23}\selectfont Routes fondamentales testées avec succès : comptes, conversations, RAG, signalements et administration.}
+  \end{tealcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{15.6cm}
+  \begin{tealcard}[height=10.4cm]{Scénarios vérifiés}
+    \fontsize{16}{24}\selectfont
+    \tbullet Jeton absent ou identifiants invalides : accès refusé (HTTP 401).\\[0.35cm]
+    \tbullet Compte citoyen vers route admin : rejet strict RBAC (HTTP 403).\\[0.35cm]
+    \tbullet Isolation hermétique des conversations entre usagers.\\[0.35cm]
+    \tbullet Suppression définitive du compte et purge en cascade (Livre V).
+  \end{tealcard}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 21 : EVALUATION RAG
+% ============================================================
+\SlideStart{Évaluation du RAG : résultats sur dix requêtes}{21}
+\vspace*{0.2cm}
+\begin{minipage}[t]{10.1cm}
+  \begin{tealcard}[height=4.5cm,halign=center]{Échantillon}
+    {\color{TealBrand}\fontsize{32}{38}\selectfont\bfseries 10 requêtes}\\[0.25cm]
+    {\small Questions représentatives du droit numérique béninois.}
+  \end{tealcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{10.1cm}
+  \begin{tealcard}[height=4.5cm,halign=center]{Similarité moyenne}
+    {\color{TealBrand}\fontsize{32}{38}\selectfont\bfseries 0,876}\\[0.25cm]
+    {\small Cosinus Solon ; chaque score supérieur à 0,80.}
+  \end{tealcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{10.1cm}
+  \begin{tealcard}[height=4.5cm,halign=center]{Références pertinentes}
+    {\color{TealBrand}\fontsize{32}{38}\selectfont\bfseries 10 / 10}\\[0.25cm]
+    {\small Conformité des articles validée manuellement.}
+  \end{tealcard}
+\end{minipage}\par\vspace{0.35cm}
+\begin{tealcard}{Exemples évalués}
+  \fontsize{15}{22}\selectfont
+  Diffamation électronique : art. 550 (0,91 ; Reranker +6,42) \quad|\quad Signature électronique : art. 210--211 (0,93 ; +7,10) \quad|\quad Droit d'accès : art. 415 (0,85 ; +4,60).
+\end{tealcard}
+\vspace{0.3cm}
+\begin{ambercard}{Portée du résultat}
+  \fontsize{15}{22}\selectfont
+  Aucune hallucination juridique observée dans l'échantillon testé ; le garde-fou (score $\le -8{,}0$) bloque efficacement les requêtes hors périmètre.
+\end{ambercard}
+\SlideEnd
+
+% ============================================================
+% SLIDE 22 : LIMITES ET PERSPECTIVES
+% ============================================================
+\SlideStart{Limites et perspectives}{22}
+\vspace*{0.8cm}
+\begin{minipage}[t]{15.3cm}
+  \begin{tealcard}[height=10.4cm]{Limites du prototype}
+    \fontsize{16}{24}\selectfont
+    \tbullet Corpus borné au texte de la loi (hors décrets d'application, ARCEP/APDP et jurisprudence CRIET).\\[0.4cm]
+    \tbullet Accès limité au navigateur web (sans canaux mobiles asynchrones).\\[0.4cm]
+    \tbullet Absence de prise en charge des langues nationales (Fongbé, Yoruba, etc.).
+  \end{tealcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{15.3cm}
+  \begin{tealcard}[height=10.4cm]{Évolutions proposées}
+    \fontsize{16}{24}\selectfont
+    \tbullet Court terme : cache sémantique Redis, accélération GPU (vLLM) et observabilité Cloud.\\[0.4cm]
+    \tbullet Moyen terme : intégration omnicanale WhatsApp / Telegram et décrets d'application.\\[0.4cm]
+    \tbullet Long terme : reconnaissance vocale et traduction en langues nationales béninoises.
+  \end{tealcard}
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 23 : CONCLUSION GENERALE
+% ============================================================
+\SlideStart{Conclusion générale}{23}
+\vspace*{1.0cm}
+\hspace*{0.8cm}\begin{minipage}{29.5cm}
+\fontsize{18.5}{28}\selectfont
+Ce travail a abouti à la conception et l'implémentation d'un assistant conversationnel intelligent dédié au Code du Numérique béninois (Loi N° 2017-20 modifiée).\\[0.75cm]
+Adossé à une architecture trois tiers (Next.js 14, FastAPI, PostgreSQL Neon.tech) et un pipeline RAG souverain hybride (Solon, TF-IDF, CamemBERT, Ollama Gemma 3), le système garantit des réponses traçables et sans hallucination.\\[0.75cm]
+La validation couvre 21 routes API et 10 requêtes types (10/10 pertinence, similarité moyenne 0,876). Cet outil constitue un levier d'inclusion juridique et ne se substitue pas à un professionnel du droit.
+\end{minipage}
+\SlideEnd
+
+% ============================================================
+% SLIDE 24 : MERCI
+% ============================================================
+\clearpage
+\vspace*{6.8cm}
+\begin{center}
+  {\color{TealBrand}\fontsize{40}{46}\selectfont\bfseries Merci pour votre attention}\\[0.8cm]
+  {\fontsize{19}{25}\selectfont Je vous remercie par avance pour vos remarques, suggestions et contributions.}
+\end{center}
+
+\end{document}

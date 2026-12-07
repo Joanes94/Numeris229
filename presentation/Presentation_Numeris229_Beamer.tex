@@ -1,0 +1,488 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{amsmath}
+\tcbuselibrary{skins,breakable}
+
+% Palette institutionnelle fidele
+\definecolor{NavyBlue}{RGB}{11,46,78}
+\definecolor{TealBrand}{RGB}{6,104,107}
+\definecolor{DarkTeal}{RGB}{4,61,62}
+\definecolor{CardBg}{RGB}{238,244,247}
+\definecolor{AmberBar}{RGB}{158,107,8}
+\definecolor{AmberBg}{RGB}{253,248,238}
+
+\usetheme{default}
+\useinnertheme{circles}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=TealBrand}
+\setbeamercolor{frametitle}{fg=NavyBlue}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+
+% En-tete personnalise avec logos UAC et IFRI
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.15cm}
+  \begin{minipage}[c]{0.11\textwidth}
+    \includegraphics[height=0.82cm]{assets/logo_uac.png}
+  \end{minipage}%
+  \begin{minipage}[c]{0.78\textwidth}
+    \centering\insertframetitle
+  \end{minipage}%
+  \begin{minipage}[c]{0.11\textwidth}
+    \raggedleft\includegraphics[height=0.76cm]{assets/logo_ifri.png}
+  \end{minipage}\\[0.1cm]
+  {\color{TealBrand}\hrule height 0.9pt}
+}
+
+% Pied de page personnalise
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.78\paperwidth,ht=2.4ex,dp=1ex,left,leftskip=0.4cm]{author in head/foot}%
+      \color{white}\bfseries\scriptsize Assistant juridique béninois — Code du Numérique (Numeris229)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1ex,right,rightskip=0.4cm]{title in head/foot}%
+      \color{white}\bfseries\scriptsize \insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+\setbeamercolor{author in head/foot}{bg=DarkTeal,fg=white}
+\setbeamercolor{title in head/foot}{bg=NavyBlue,fg=white}
+
+% Boites arrondies style Beamer
+\newtcolorbox{tealcard}[2][]{%
+  enhanced, colback=CardBg, colframe=TealBrand!30,
+  colbacktitle=TealBrand, coltitle=white, fonttitle=\bfseries\normalsize,
+  arc=3mm, boxrule=0.6pt, top=2mm, bottom=2mm, left=3mm, right=3mm,
+  drop shadow={opacity=0.18}, title=#2, #1
+}
+\newtcolorbox{navycard}[2][]{%
+  enhanced, colback=CardBg, colframe=NavyBlue!30,
+  colbacktitle=NavyBlue, coltitle=white, fonttitle=\bfseries\normalsize,
+  arc=3mm, boxrule=0.6pt, top=2mm, bottom=2mm, left=3mm, right=3mm,
+  drop shadow={opacity=0.18}, title=#2, #1
+}
+\newtcolorbox{ambercard}[2][]{%
+  enhanced, colback=AmberBg, colframe=AmberBar!40,
+  colbacktitle=AmberBar, coltitle=white, fonttitle=\bfseries\normalsize,
+  arc=3mm, boxrule=0.6pt, top=2mm, bottom=2mm, left=3mm, right=3mm,
+  drop shadow={opacity=0.18}, title=#2, #1
+}
+\newcommand{\panelbadge}[2][TealBrand]{%
+  \begin{tcolorbox}[colback=#1,colframe=#1,coltext=white,arc=1.5mm,boxrule=0pt,top=1mm,bottom=1mm,left=2mm,right=2mm,halign=center,fontupper=\bfseries\footnotesize]
+    #2
+  \end{tcolorbox}\vspace{-0.15cm}
+}
+
+\begin{document}
+
+% 1. PAGE DE GARDE
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,xshift=0.5cm,yshift=-0.35cm] at (current page.north west) {\includegraphics[height=1.15cm]{assets/logo_uac.png}};
+    \node[anchor=north east,xshift=-0.5cm,yshift=-0.4cm] at (current page.north east) {\includegraphics[height=1.05cm]{assets/logo_ifri.png}};
+  \end{tikzpicture}
+  \vspace{1.2cm}
+  \begin{center}
+    {\color{NavyBlue}\LARGE\bfseries Conception et implémentation d'un assistant\\[0.15em]
+    conversationnel intelligent\\[0.15em]
+    pour la compréhension du Code du Numérique\\[0.15em]
+    en République du Bénin\par}
+    \vspace{0.45cm}
+    {\color{TealBrand}\rule{5.5cm}{1.5pt}}\\[0.5cm]
+    {\large\bfseries Yélian Joanès Domicov AZON}\\[0.25cm]
+    {\normalsize Encadrant : \textbf{Armand ACCROMBESSI}}\\[0.2cm]
+    {\small\color{black!75} Licence en Informatique — Génie Logiciel}\\
+    {\small\color{black!75} IFRI — Université d'Abomey-Calavi}\\
+    {\small\bfseries\color{TealBrand} 2026--2027}
+  \end{center}
+\end{frame}
+
+% 2. PLAN
+\begin{frame}{Plan de la présentation}
+  \large
+  \begin{itemize}\setlength{\itemsep}{0.45cm}
+    \item Introduction
+    \item Revue de littérature
+    \item \textbf{\color{NavyBlue} Analyse, conception et choix techniques}
+    \item Démonstration du prototype
+    \item Évaluations et perspectives
+    \item Conclusion générale
+    \item Mot de fin
+  \end{itemize}
+\end{frame}
+
+% 3. CONTEXTE
+\begin{frame}{Contexte}
+  \large
+  \begin{itemize}\setlength{\itemsep}{0.45cm}
+    \item[\textbf{\color{TealBrand}--}] \textbf{\color{NavyBlue}Accès difficile au Code du Numérique :} son vocabulaire juridique et technique complique la recherche d'une disposition précise.
+    \item[\textbf{\color{TealBrand}--}] \textbf{\color{NavyBlue}Corpus volumineux :} 629 articles répartis en sept livres, titres et chapitres.
+    \item[\textbf{\color{TealBrand}--}] \textbf{\color{NavyBlue}Textes modifiés :} la Loi N° 2020-35 modifie la Loi N° 2017-20 ; consulter une version obsolète expose à des erreurs.
+    \item[\textbf{\color{TealBrand}--}] \textbf{\color{NavyBlue}Risque juridique :} une réponse plausible mais erronée ou non sourcée fragilise la confiance des usagers.
+  \end{itemize}
+\end{frame}
+
+% 4. PROBLEMATIQUE
+\begin{frame}{Problématique}
+  \vfill
+  \begin{tcolorbox}[colback=CardBg,colframe=TealBrand,arc=3mm,boxrule=1pt,top=8mm,bottom=8mm,left=8mm,right=8mm,halign=center]
+    {\color{NavyBlue}\Large\bfseries Comment interroger simplement le Code du Numérique et obtenir une réponse explicable, vérifiable et reliée à ses articles officiels ?}
+  \end{tcolorbox}
+  \vfill
+\end{frame}
+
+% 5. OBJECTIFS
+\begin{frame}{Objectifs du mémoire}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tealcard}{Objectif général}
+        Concevoir et implémenter un assistant conversationnel fondé sur le RAG souverain pour répondre de façon fiable, explicable et sourcée aux questions relatives au Code du Numérique béninois.
+      \end{tealcard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tealcard}{Objectifs spécifiques}
+        \begin{itemize}\setlength{\itemsep}{0.22cm}
+          \item Consolider et structurer le corpus juridique (Lois 2017-20 et 2020-35).
+          \item Retrouver les articles par recherche directe ou hybride.
+          \item Développer une interface web simple, bilingue et accessible (TTS).
+          \item Sécuriser l'API REST (JWT / RBAC), superviser le RAG et tester les routes.
+        \end{itemize}
+      \end{tealcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 6. FONDEMENTS
+\begin{frame}{Fondements conceptuels et cadre juridique}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tealcard}{Notions mobilisées}
+        \begin{itemize}\setlength{\itemsep}{0.2cm}
+          \item Un agent conversationnel permet l'interrogation en langage naturel.
+          \item Un LLM formule des réponses, mais peut produire des hallucinations.
+          \item Le RAG ancre la génération dans des extraits officiels vérifiés.
+          \item Embeddings Solon, TF-IDF et Cross-Encoder améliorent la précision.
+        \end{itemize}
+      \end{tealcard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tealcard}{Corpus juridique ciblé}
+        \begin{itemize}\setlength{\itemsep}{0.2cm}
+          \item Code du Numérique : Loi N° 2017-20, modifiée par la Loi N° 2020-35.
+          \item Sept livres couvrant les communications électroniques, la confiance numérique, le e-commerce, la cybersécurité, les données personnelles (APDP) et la cybercriminalité (CRIET).
+          \item Corpus consolidé indexé : 629 articles (1 694 fragments).
+        \end{itemize}
+      \end{tealcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 7. LAWPAVILION
+\begin{frame}{Solution juridique et professionnelle : LawPavilion}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[height=5.6cm,keepaspectratio]{assets/lawpavilion.png}\\[0.1cm]
+      {\scriptsize\color{black!70} LawPavilion — recherche juridique professionnelle, Nigeria}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \vspace{0.4cm}
+      \begin{tealcard}{Autres références étudiées}
+        Jurisprudence.cc (espace OHADA), Juribot, JuridiqueIA, AideJuridique.ai et TIMI AI (assistant juridique nigérian). Des solutions souvent payantes ou orientées professionnels.
+      \end{tealcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 8. WAKILI
+\begin{frame}{Assistant citoyen : Wakili.org}
+  \vspace{0.4cm}
+  \centering
+  \includegraphics[width=0.58\textwidth,keepaspectratio]{assets/wakili.png}\\[0.5cm]
+  {\small\color{black!70} Wakili.org — assistance juridique citoyenne (Kenya), au côté d'EMY 101 (Côte d'Ivoire) et JusticePadi (Nigeria)}
+\end{frame}
+
+% 9. POSITIONNEMENT
+\begin{frame}{Positionnement du projet au Bénin}
+  \vfill
+  \begin{tcolorbox}[colback=CardBg,colframe=TealBrand,arc=3mm,boxrule=1pt,top=7mm,bottom=7mm,left=7mm,right=7mm,halign=center]
+    {\color{NavyBlue}\Large GPT BJ facilite déjà le dialogue sur plusieurs textes béninois. Notre projet cible un besoin complémentaire : un assistant spécialisé et souverain dédié au Code du Numérique consolidé, délivrant des réponses traçables, vérifiables et systématiquement rattachées aux articles.}
+  \end{tcolorbox}
+  \vfill
+\end{frame}
+
+% 10. INTRO ANALYSE ET CONCEPTION
+\begin{frame}{Introduction à l'analyse et à la conception}
+  \begin{tealcard}{Démarche de modélisation UML \& Pipeline IA}
+    La conception s'appuie sur quatre vues UML complémentaires (cas d'utilisation, classes, séquence, activités) ainsi que sur l'architecture du pipeline RAG souverain, assurant une traçabilité complète des besoins métier jusqu'à l'implémentation.
+  \end{tealcard}
+  \vspace{0.9cm}
+  \centering{\color{TealBrand}\Large\bfseries Des besoins métier à l'architecture logicielle et au moteur RAG}
+\end{frame}
+
+% 11. DCU (2 VOLETS AGRANDIS)
+\begin{frame}{Diagramme de cas d'utilisation (Acteurs \& Fonctionnalités)}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \panelbadge[TealBrand]{1. Consultation, RAG \& Synthèse vocale (Citoyen / LLM)}
+      \centering
+      \includegraphics[width=\linewidth,height=5.9cm,keepaspectratio]{assets/dcu_top.png}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \panelbadge[NavyBlue]{2. Compte, Livre V \& Administration (Héritage Citoyen)}
+      \centering
+      \includegraphics[width=\linewidth,height=5.9cm,keepaspectratio]{assets/dcu_bot.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 12. CLASSES 1/2
+\begin{frame}{Diagramme de classes (1/2) — Couche Applicative \& Données}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{assets/dc_top.png}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{navycard}{Structure applicative \& Base PostgreSQL}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0.18cm}
+          \item \textbf{\color{NavyBlue}Couche Applicative :} \texttt{AuthController}, \texttt{AdminController}, \texttt{ApiController} et \texttt{SecuriteService} (JWT + bcrypt).
+          \item \textbf{\color{NavyBlue}Espace Utilisateur :} \texttt{Utilisateur (1) -- (0..*) Conversation (1) -- (0..*) Message} (effacement en cascade).
+          \item \textbf{\color{NavyBlue}Observabilité \& Modération :} \texttt{Signalement} et \texttt{JournalRequete} (\texttt{temps\_reponse\_ms}, \texttt{est\_succes}).
+          \item \textbf{\color{NavyBlue}Sécurité :} \texttt{JetonReinitialisation} pour le recouvrement de mot de passe.
+        \end{itemize}
+      \end{navycard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 13. CLASSES 2/2 - RAG
+\begin{frame}{Diagramme de classes (2/2) — Pipeline RAG Juridique}
+  \panelbadge[TealBrand]{Orchestration du moteur d'inférence : Pipeline, Retriever (Solon + TF-IDF), Reranker \& Generator}
+  \centering
+  \includegraphics[width=\textwidth,height=5.8cm,keepaspectratio]{assets/dc_rag.png}
+\end{frame}
+
+% 14. SEQUENCE (2 VOLETS GEANTS COTE A COTE)
+\begin{frame}{Diagramme de séquence — Consultation juridique (Messages 1 à 27)}
+  \begin{columns}[T]
+    \begin{column}{0.495\textwidth}
+      \panelbadge[TealBrand]{Msg 1--15 : Auth JWT \& Recherche (Directe vs Hybride)}
+      \centering
+      \includegraphics[width=\linewidth,height=5.95cm,keepaspectratio]{assets/ds_p1.png}
+    \end{column}
+    \begin{column}{0.495\textwidth}
+      \panelbadge[NavyBlue]{Msg 16--27 : Garde-fou ($\le -8{,}0$), LLM/Repli \& Journal}
+      \centering
+      \includegraphics[width=\linewidth,height=5.95cm,keepaspectratio]{assets/ds_p2.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 15. ACTIVITES 1/2
+\begin{frame}{Diagramme d'activités (1/2) — Contrôle JWT, Routage \& Recherche}
+  \begin{columns}[T]
+    \begin{column}{0.59\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=6.4cm,keepaspectratio]{assets/da_p1.png}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \begin{tealcard}{Logique de routage}
+        \small
+        \begin{itemize}\setlength{\itemsep}{0.2cm}
+          \item \textbf{\color{NavyBlue}Contrôle d'accès :} rejet HTTP 401/403 si jeton invalide ou compte suspendu.
+          \item \textbf{\color{NavyBlue}Branche directe (Regex) :} extraction par index de numéro d'article, \textbf{sans appel au Reranker}.
+          \item \textbf{\color{NavyBlue}Branche sémantique :} calcul parallèle Solon (768-dim) et TF-IDF, fusion $55\% / 45\%$, Top-15 puis CamemBERT.
+        \end{itemize}
+      \end{tealcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 16. ACTIVITES 2/2
+\begin{frame}{Diagramme d'activités (2/2) — Garde-fou, Génération \& Persistance}
+  \panelbadge[NavyBlue]{Seuil de rejet ($\text{score} \le -8{,}0$), Génération Ollama / Clause de sauvegarde ($< 120$ s) \& Télémétrie}
+  \centering
+  \includegraphics[width=\textwidth,height=5.9cm,keepaspectratio]{assets/da_p2.png}
+\end{frame}
+
+% 17. PIPELINE RAG GLOBAL
+\begin{frame}{Architecture globale du Pipeline RAG souverain}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \panelbadge[TealBrand]{Phase 1 : Préparation \& Ingestion hors-ligne}
+      \centering
+      \includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{assets/rag_p1.png}\\[0.15cm]
+      \begin{navycard}{Mécanismes clés de fiabilité}
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{0.08cm}
+          \item Extraction directe déterministe sans Reranker pour les numéros.
+          \item Fusion hybride $55\%$ Solon + $45\%$ TF-IDF puis Cross-Encoder.
+          \item Garde-fou strict ($\text{score} \le -8{,}0$) et repli texte brut ($< 120$ s).
+        \end{itemize}
+      \end{navycard}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \panelbadge[TealBrand]{Phase 2 : Inférence RAG en temps réel}
+      \centering
+      \includegraphics[width=\linewidth,height=5.95cm,keepaspectratio]{assets/rag_p2.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 18. CHOIX TECHNIQUES
+\begin{frame}{Architecture logicielle et choix techniques}
+  \begin{columns}[T]
+    \begin{column}{0.23\textwidth}
+      \begin{tcolorbox}[colback=CardBg,colframe=CardBg,arc=2mm,height=5.6cm,valign=center,halign=center]
+        \includegraphics[width=0.95\linewidth,height=2.2cm,keepaspectratio]{assets/tech_front.png}\\[0.4cm]
+        {\textbf{\color{NavyBlue}Interface}}\\
+        {\small Next.js 14 \& React 18}\\
+        {\scriptsize Tailwind, i18n, TTS}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \begin{tcolorbox}[colback=CardBg,colframe=CardBg,arc=2mm,height=5.6cm,valign=center,halign=center]
+        \includegraphics[width=0.95\linewidth,height=2.2cm,keepaspectratio]{assets/tech_back.png}\\[0.4cm]
+        {\textbf{\color{NavyBlue}Backend}}\\
+        {\small FastAPI \& Python}\\
+        {\scriptsize Pydantic, JWT, RBAC}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \begin{tcolorbox}[colback=CardBg,colframe=CardBg,arc=2mm,height=5.6cm,valign=center,halign=center]
+        \includegraphics[width=0.95\linewidth,height=2.2cm,keepaspectratio]{assets/tech_db.png}\\[0.4cm]
+        {\textbf{\color{NavyBlue}Base de données}}\\
+        {\small Neon PostgreSQL}\\
+        {\scriptsize SQLAlchemy 2.0}
+      \end{tcolorbox}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \begin{tcolorbox}[colback=CardBg,colframe=CardBg,arc=2mm,height=5.6cm,valign=center,halign=center]
+        \includegraphics[width=0.95\linewidth,height=2.2cm,keepaspectratio]{assets/tech_llm.png}\\[0.4cm]
+        {\textbf{\color{NavyBlue}IA locale}}\\
+        {\small Ollama Gemma 3}\\
+        {\scriptsize Solon, TF-IDF, CamemBERT}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 19. DEMONSTRATION
+\begin{frame}{Démonstration du prototype}
+  \begin{tealcard}{Parcours présenté}
+    \begin{enumerate}\setlength{\itemsep}{0.25cm}
+      \item Explorer le Code du Numérique et retrouver un article par numéro ou par mot-clé.
+      \item Poser une question juridique en langage naturel (et tester une question hors-périmètre).
+      \item Examiner la réponse, les références légales citées et les extraits officiels dépliables.
+      \item Présenter l'historique des sessions, la synthèse vocale (TTS) et l'espace d'administration.
+    \end{enumerate}
+  \end{tealcard}
+  \vspace{0.8cm}
+  \centering{\color{TealBrand}\Large\bfseries Démonstration en direct de la plateforme}
+\end{frame}
+
+% 20. VALIDATION
+\begin{frame}{Validation fonctionnelle et sécurité}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tealcard}{API REST}
+        \centering
+        {\color{TealBrand}\fontsize{40}{46}\selectfont\bfseries 21 / 21}\\[0.3cm]
+        Routes fondamentales testées avec succès : comptes, conversations, RAG, signalements et administration.
+      \end{tealcard}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{tealcard}{Scénarios vérifiés}
+        \begin{itemize}\setlength{\itemsep}{0.22cm}
+          \item Jeton absent ou identifiants invalides : accès refusé (HTTP 401).
+          \item Compte citoyen vers route admin : rejet strict RBAC (HTTP 403).
+          \item Isolation hermétique des conversations entre usagers.
+          \item Suppression du compte et purge en cascade (Livre V).
+        \end{itemize}
+      \end{tealcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 21. EVALUATION RAG
+\begin{frame}{Évaluation du RAG : résultats sur dix requêtes}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{tealcard}{Échantillon}
+        \centering {\color{TealBrand}\huge\bfseries 10 requêtes}\\[0.15cm]
+        {\scriptsize Questions représentatives du droit numérique béninois.}
+      \end{tealcard}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{tealcard}{Similarité moyenne}
+        \centering {\color{TealBrand}\huge\bfseries 0,876}\\[0.15cm]
+        {\scriptsize Cosinus Solon ; chaque score supérieur à 0,80.}
+      \end{tealcard}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{tealcard}{Références pertinentes}
+        \centering {\color{TealBrand}\huge\bfseries 10 / 10}\\[0.15cm]
+        {\scriptsize Conformité des articles validée manuellement.}
+      \end{tealcard}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{tealcard}{Exemples évalués}
+    \small Diffamation électronique : art. 550 (0,91 ; Reranker +6,42) ; signature électronique : art. 210--211 (0,93 ; +7,10) ; droit d'accès : art. 415 (0,85 ; +4,60).
+  \end{tealcard}
+  \vspace{0.15cm}
+  \begin{ambercard}{Portée du résultat}
+    \small Aucune hallucination juridique observée dans l'échantillon testé ; le garde-fou ($\text{score} \le -8{,}0$) bloque efficacement les requêtes hors périmètre.
+  \end{ambercard}
+\end{frame}
+
+% 22. LIMITES ET PERSPECTIVES
+\begin{frame}{Limites et perspectives}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tealcard}{Limites du prototype}
+        \begin{itemize}\setlength{\itemsep}{0.25cm}
+          \item Corpus borné au texte de la loi (hors décrets d'application, ARCEP/APDP et jurisprudence CRIET).
+          \item Accès limité au navigateur web (sans canaux mobiles asynchrones).
+          \item Absence de prise en charge des langues nationales.
+        \end{itemize}
+      \end{tealcard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tealcard}{Évolutions proposées}
+        \begin{itemize}\setlength{\itemsep}{0.25cm}
+          \item Accès omnicanal : WhatsApp et Telegram.
+          \item Support vocal et traduction en langues nationales (Fongbé, Yoruba).
+          \item Cache sémantique Redis, accélération GPU (vLLM) et observabilité Cloud.
+        \end{itemize}
+      \end{tealcard}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 23. CONCLUSION GENERALE
+\begin{frame}{Conclusion générale}
+  \large
+  Ce travail a abouti à la conception et l'implémentation d'un assistant conversationnel intelligent dédié au Code du Numérique béninois (Loi N° 2017-20 modifiée).\\[0.45cm]
+  Adossé à une architecture trois tiers (Next.js 14, FastAPI, PostgreSQL Neon.tech) et un pipeline RAG souverain hybride (Solon, TF-IDF, CamemBERT, Ollama Gemma 3), le système garantit des réponses traçables et sans hallucination.\\[0.45cm]
+  La validation couvre 21 routes API et 10 requêtes types (10/10 pertinence, similarité moyenne 0,876). Cet outil constitue un levier d'inclusion juridique et ne se substitue pas à un professionnel du droit.
+\end{frame}
+
+% 24. MERCI
+\begin{frame}[plain]
+  \vfill
+  \begin{center}
+    {\color{TealBrand}\Huge\bfseries Merci pour votre attention}\\[0.6cm]
+    {\large Je vous remercie par avance pour vos remarques, suggestions et contributions.}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}

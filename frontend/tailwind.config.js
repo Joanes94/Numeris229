@@ -8,6 +8,14 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontSize: {
+        xs: ["18px", { lineHeight: "1.5" }],
+        sm: ["18px", { lineHeight: "1.55" }],
+        base: ["18px", { lineHeight: "1.6" }],
+        lg: ["20px", { lineHeight: "1.5" }],
+        xl: ["22px", { lineHeight: "1.4" }],
+        "2xl": ["22px", { lineHeight: "1.35" }],
+      },
       fontFamily: {
         sans: [
           'Inter',
